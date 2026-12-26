@@ -7,7 +7,7 @@ type RGB = [number, number, number];
 const DEPTH = [0.68, 0.55, 0.44].map((micrometres) => 0.00864 * micrometres ** -4.08);
 
 /** The darkest the sky may get, so that dark text stays readable on it. */
-const MIN_LUMINANCE = 0.42;
+const MIN_LUMINANCE = 0.36;
 
 /** How much air light crosses at an angle above the horizon, relative to straight up (Kasten and Young, 1989). */
 export function airMass(degrees: number): number {
@@ -33,14 +33,17 @@ function scattered(view: number, sun: number): RGB {
 const WHITE = scattered(1, 90);
 
 /** Light between blue and green stimulates both, which is why a clear sky looks cyan-blue and not violet. */
-const BLUE_INTO_GREEN = 0.35;
+const BLUE_INTO_GREEN = 0.5;
+
+/** Deepens the colour the way a photograph does. */
+const CONTRAST = 1.6;
 
 /** Linear RGB, 0 to 1, of the sky at a viewing height with the sun at another height. */
 export function skyColour(view: number, sun: number): RGB {
   const [r, g, b] = scattered(view, sun).map((channel, i) => channel / WHITE[i]);
   const seen = [r, g + BLUE_INTO_GREEN * Math.max(0, b - g), b];
   const peak = Math.max(...seen);
-  const colour = seen.map((channel) => channel / peak) as RGB;
+  const colour = seen.map((channel) => (channel / peak) ** CONTRAST) as RGB;
   const lum = luminance(colour);
   const white = Math.max(0, (MIN_LUMINANCE - lum) / (1 - lum));
   return colour.map((channel) => channel + (1 - channel) * white) as RGB;

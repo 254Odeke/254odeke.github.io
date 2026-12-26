@@ -4,14 +4,19 @@ import { useState } from "react";
 import { skyGradient } from "../lib/sky.ts";
 
 export default function SkyWindow() {
-  const [sun, setSun] = useState(4);
+  const [sun, setSun] = useState(50);
+
+  function move(degrees: number) {
+    setSun(degrees);
+    // The sky sits in the layout, behind every page, so it is changed directly.
+    const sky = document.querySelector<HTMLElement>(".sky");
+    sky?.style.setProperty("background", skyGradient(degrees));
+    sky?.style.setProperty("--warmth", String(Math.max(0, 1 - degrees / 25)));
+  }
 
   return (
-    <div className="sky-window">
-      <div className="pane" style={{ background: skyGradient(sun) }}>
-        <div className="sun" style={{ transform: `translateY(${-3.2 * sun}px)` }} />
-      </div>
-      <label htmlFor="sun">Raise the Sun</label>
+    <div className="glass sun-control">
+      <label htmlFor="sun">Move the Sun</label>
       <input
         id="sun"
         type="range"
@@ -19,8 +24,12 @@ export default function SkyWindow() {
         max={90}
         value={sun}
         aria-valuetext={`${sun} degrees above the horizon`}
-        onChange={(e) => setSun(Number(e.target.value))}
+        onChange={(e) => move(Number(e.target.value))}
       />
+      <p className="ends" aria-hidden="true">
+        <span>Sunset</span>
+        <span>Midday</span>
+      </p>
     </div>
   );
 }

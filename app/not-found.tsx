@@ -1,10 +1,9 @@
 import { cloths } from "../lib/kanga.ts";
-import { skyGradient } from "../lib/sky.ts";
 import Kanga from "./kanga";
 
 export default function NotFound() {
   return (
-    <main className="lost" style={{ background: skyGradient(50) }}>
+    <main className="lost">
       <div className="wrap">
         <h1>Nothing Is Hanging Here</h1>
         <p>This page does not exist, or it has moved.</p>

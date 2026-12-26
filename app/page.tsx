@@ -1,23 +1,12 @@
 import type { ReactNode } from "react";
 import { cloths } from "../lib/kanga.ts";
-import { skyColour, skyGradient, toCss } from "../lib/sky.ts";
+import { writing } from "../lib/writing.ts";
 import Kanga from "./kanga";
 import Loom from "./loom";
 import SkyWindow from "./sky-window";
 
 const LINKEDIN = "https://www.linkedin.com/in/daniel-o-529011166";
 const GITHUB = "https://github.com/254Odeke";
-
-/** The page runs through one day. Each chapter starts at the sky colour where the last one ended. */
-const sky = {
-  morning: toCss(skyColour(1, 50)),
-  midMorning: toCss(skyColour(25, 60)),
-  noon: toCss(skyColour(70, 85)),
-  lateAfternoon: toCss(skyColour(25, 6)),
-  sunset: toCss(skyColour(1, 4)),
-};
-const NIGHT = "#0a1c33";
-const fade = (...colours: string[]) => ({ background: `linear-gradient(${colours.join(", ")})` });
 
 const loves = [
   ["community", "Community"],
@@ -27,11 +16,17 @@ const loves = [
   ["science", "Science"],
 ] as const;
 
-const articles = [
-  "Using Structured Community Dialogues to Address FGM in Kenya",
-  "Demystifying Bodily Autonomy and Integrity",
-  "Fighting HIV & AIDS Requires More",
-  "Engage Young People to Amplify Their Voices",
+const budgets = [
+  ["Nairobi County", "2023 to 2025", "I campaigned for 10% more for health in the 2023/24 budget, and 15% more in the 2024/25 proposal."],
+  ["Kenya", "2025", "I reviewed the national Budget Policy Statement and set out the gaps in health, debt and county funding."],
+  ["Nairobi County", "2025", "I compared the county's health plans year by year. NAYA's memorandum to the County Assembly showed that the HIV testing money came to about 200 shillings a person, too little to pay for a test."],
+];
+
+const forms = [
+  ["Poetry", "People repeat a good line long after they have forgotten the report."],
+  ["Music", "Eric Wainaina's \u201cNchi ya Kitu Kidogo\u201d had a whole country singing about bribery."],
+  ["Protest", "A chant and a hand-painted placard can put a question to power that a letter can't."],
+  ["Social Art", "Murals, theatre and cloth reach people who will never open a policy document."],
 ];
 
 const results = [
@@ -42,7 +37,7 @@ const results = [
 ];
 
 const path = [
-  ["2025 to now", "Solutions Architect, before that IT Systems Consultant", "NAYA, Nairobi"],
+  ["2025 to Now", "Solutions Architect, Before That IT Systems Consultant", "NAYA, Nairobi"],
   ["2023 to 2024", "ICT Intern, Presidential Digital Talent Programme", "ICT Authority, Kenya"],
   ["2024", "Graduate Trainee", "Oracle"],
   ["2022 to 2025", "Co-Founder, CTO and COO", "Hela Financial"],
@@ -51,32 +46,17 @@ const path = [
   ["2013 to 2017", "BSc Physics", "University of Eldoret, Kenya"],
 ];
 
-/** Fixed star positions, so the server and browser draw the same sky. */
-const stars = Array.from({ length: 90 }, (_, i) => ({
-  x: (i * 61.803) % 100,
-  y: (i * 38.197 * 1.7) % 100,
-  r: 0.6 + ((i * 7) % 5) * 0.25,
-}));
-
-function Saying({ of }: { of: keyof typeof cloths }) {
+function Chapter({ id, title, flip, children }: { id: keyof typeof cloths; title: string; flip?: boolean; children: ReactNode }) {
   return (
-    <p className="saying">
-      <span lang="sw">{cloths[of].saying}</span>
-      <br />
-      {cloths[of].meaning}
-    </p>
-  );
-}
-
-function Chapter({ id, title, children }: { id: keyof typeof cloths; title: string; children: ReactNode }) {
-  return (
-    <div className="chapter wrap">
-      <div className="hung">
-        <Kanga cloth={cloths[id]} id={`${id}-large`} width={720} height={500} />
-      </div>
+    <div className={flip ? "chapter wrap flip" : "chapter wrap"}>
+      <Kanga cloth={cloths[id]} id={`${id}-large`} width={720} height={500} />
       <div>
         <h2>{title}</h2>
-        <Saying of={id} />
+        <p className="saying">
+          <span lang="sw">{cloths[id].saying}</span>
+          <br />
+          {cloths[id].meaning}
+        </p>
         {children}
       </div>
     </div>
@@ -89,19 +69,29 @@ export default function Home() {
       <a className="skip" href="#community">
         Skip to Content
       </a>
-      <header className="hero" style={{ background: skyGradient(50) }}>
-        <nav className="wrap" aria-label="Main">
-          <strong>Daniel Odeke</strong>
-          <span>
-            <a href={LINKEDIN}>LinkedIn</a>
-            <a href={GITHUB}>GitHub</a>
-          </span>
-        </nav>
+      <nav className="glass" aria-label="Main">
+        <strong>Daniel Odeke</strong>
+        <span className="chapters">
+          {loves.map(([id, title]) => (
+            <a key={id} href={`#${id}`}>
+              {title}
+            </a>
+          ))}
+        </span>
+        <a className="button" href="#contact">
+          Build Together
+        </a>
+      </nav>
+
+      <header className="hero">
         <div className="wrap pitch">
-          <h1>I speak up for young people, then build the systems that serve them</h1>
-          <p>Solutions architect, writer and physicist in Nairobi.</p>
+          <h1>I Speak Up for Young People, Then Build the Systems That Serve Them</h1>
+          <p>Solutions Architect, Budget Advocate, Writer and Physicist in Nairobi</p>
           <a className="button" href="#contact">
-            Work with Me
+            Karibu, Let&apos;s Build Together
+          </a>
+          <a className="button glass" href="#writing">
+            Read My Writing
           </a>
         </div>
         <div className="line">
@@ -115,7 +105,7 @@ export default function Home() {
       </header>
 
       <main>
-        <section id="community" style={fade(sky.morning, sky.midMorning)}>
+        <section id="community">
           <Chapter id="community" title="Community">
             <p>
               My first job was in a cyber café in Malaba, on the Ugandan border, helping people send emails and print
@@ -129,53 +119,112 @@ export default function Home() {
           </Chapter>
         </section>
 
-        <section id="justice" style={fade(sky.midMorning, sky.noon)}>
-          <div className="wrap brief">
-            <div>
-              <h2>Justice</h2>
-              <Saying of="justice" />
-              <p>
-                In March 2013 I was an election observer in Busia. Ten years later I began writing about the health and
-                rights of young Kenyans: 23 opinion articles so far, seven of them in national dailies.
-              </p>
-              <p>
-                I also sent the government comments on its Digital Health Act regulations. I asked for clearer consent,
-                stronger protection of patient data and a plan for the first hours after a breach.
-              </p>
-            </div>
-            <div className="hung">
-              <Kanga cloth={cloths.justice} id="justice-large" width={720} height={500} />
-            </div>
-            <div className="articles">
-              <h3>Some of What I&apos;ve Written</h3>
+        <section id="justice">
+          <Chapter id="justice" title="Justice" flip>
+            <p>
+              In March 2013 I was an election observer in Busia. Ten years later I began writing about the health and
+              rights of young Kenyans, and reading the budgets that decide whether those rights are paid for.
+            </p>
+            <p>
+              I also sent the government comments on its Digital Health Act regulations. I asked for clearer consent,
+              stronger protection of patient data and a plan for the first hours after a breach.
+            </p>
+          </Chapter>
+
+          <div className="wrap">
+            <div className="glass panel budget">
+              <div>
+                <h3>Following the Money</h3>
+                <p>A promise to young people is only real once it has a budget line, so I read the budgets.</p>
+                <figure>
+                  <figcaption>Mombasa County Health Budget, 2020/21</figcaption>
+                  <div className="split" aria-hidden="true">
+                    <span />
+                    <span />
+                  </div>
+                  <p>
+                    <strong>91%</strong> went on running costs and <strong>9%</strong> on development. I wrote the
+                    three-year analysis that shows it.
+                  </p>
+                </figure>
+              </div>
               <ul>
-                {articles.map((title) => (
-                  <li key={title}>{title}</li>
+                {budgets.map(([place, when, text]) => (
+                  <li key={text}>
+                    <h4>
+                      {place} <span>{when}</span>
+                    </h4>
+                    <p>{text}</p>
+                  </li>
                 ))}
               </ul>
+            </div>
+
+            <div className="glass panel" id="writing">
+              <h3>What I&apos;ve Written</h3>
+              <p>
+                23 opinion articles since 2023: seven in national newspapers and 16 for NAYA. The first was on bodily
+                autonomy.
+              </p>
+              <div className="topics">
+                {writing.map(({ topic, pieces }) => (
+                  <div key={topic}>
+                    <h4>{topic}</h4>
+                    <ul>
+                      {pieces.map(({ title, where, href }) => (
+                        <li key={title}>
+                          {href ? <a href={href}>{title}</a> : title} <span>{where}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+                <div>
+                  <h4>Also in Print</h4>
+                  <ul>
+                    <li>
+                      Two more articles <span>The Standard</span>
+                    </li>
+                    <li>
+                      One more article <span>The Sunday Standard</span>
+                    </li>
+                    <li>
+                      One article <span>Business Daily</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
             </div>
           </div>
         </section>
 
-        <section id="art" style={fade(sky.noon, sky.lateAfternoon)}>
-          <div className="wrap">
-            <div className="art-intro">
-              <div>
-                <h2>Art</h2>
-                <Saying of="art" />
-              </div>
-              <p>
-                The cloths on this page are drawn after the kanga, which East Africans wear, give and hang on the wall.
-                Each one has a border, a centre and a saying, so it is a picture and a message at once. I wrote these in
-                code. One can be yours.
-              </p>
-            </div>
+        <section id="art">
+          <Chapter id="art" title="Art">
+            <p>
+              The art I love speaks up. Poetry, music, protest and social art let a community say what is wrong, and
+              picture something better. I write opinion pieces for the same reason.
+            </p>
+            <dl className="forms">
+              {forms.map(([form, text]) => (
+                <div key={form}>
+                  <dt>{form}</dt>
+                  <dd>{text}</dd>
+                </div>
+              ))}
+            </dl>
+          </Chapter>
+          <div className="wrap speak">
+            <h3>Say It on a Kanga</h3>
+            <p>
+              The kanga belongs here too. East African women have long let its printed words say what they could not say
+              aloud, politics included. Now it&apos;s your turn.
+            </p>
             <Loom />
           </div>
         </section>
 
-        <section id="technology" style={fade(sky.lateAfternoon, sky.sunset)}>
-          <Chapter id="technology" title="Technology">
+        <section id="technology">
+          <Chapter id="technology" title="Technology" flip>
             <p>
               I design systems for organisations that can&apos;t afford to waste money, and I stay until their staff can
               run them. I work mostly with Dynamics 365, Microsoft 365 and Azure, and write C#, TypeScript, Python and SQL.
@@ -194,64 +243,52 @@ export default function Home() {
                 </div>
               ))}
             </dl>
-            <h3 className="path-title">Where I&apos;ve Been</h3>
-            <ol className="path">
-              {path.map(([when, role, where]) => (
-                <li key={role}>
-                  <span>{when}</span>
-                  <strong>{role}</strong>
-                  <span>{where}</span>
-                </li>
-              ))}
-            </ol>
+            <div className="glass panel">
+              <h3>Where I&apos;ve Been</h3>
+              <ol className="path">
+                {path.map(([when, role, where]) => (
+                  <li key={role}>
+                    <span>{when}</span>
+                    <strong>{role}</strong>
+                    <span>{where}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
           </div>
         </section>
 
-        <div className="dusk" style={fade(sky.sunset, "#e58a5b", "#8d4a63", "#2f2f56", NIGHT)} />
-
-        <section id="science" className="night">
-          <svg className="stars" aria-hidden="true">
-            {stars.map(({ x, y, r }) => (
-              <circle key={x} cx={`${x}%`} cy={`${y}%`} r={r} fill="#fff6e6" />
-            ))}
-          </svg>
+        <section id="science">
           <Chapter id="science" title="Science">
             <p>
               Physics came first. After my degree I worked at Moi Teaching and Referral Hospital, supporting the machine
               that treats cancer with radiation and helping to keep its staff and patients safe.
             </p>
-          </Chapter>
-          <div className="wrap reveal">
-            <div>
-              <h3>You Have Just Scrolled Through a Day</h3>
-              <p>
-                The page began in the morning and ended here. I didn&apos;t pick those daytime colours by eye. They are
-                calculated from Rayleigh scattering: air scatters blue light far more than red, so a high sun gives a blue
-                sky and a low one lets the red through.
-              </p>
-              <p>Move the sun and the same equation draws the sky again.</p>
-            </div>
+            <p>
+              It also explains the sky behind these words. Its blue is calculated from Rayleigh scattering: air scatters
+              blue light far more than red, so a high sun gives a blue sky and a low one lets the red through.
+            </p>
             <SkyWindow />
-          </div>
+          </Chapter>
         </section>
       </main>
 
       <footer id="contact">
-        <div className="dawn" style={fade(NIGHT, "#2f4a7a", "#e9a98a", sky.morning)} />
-        <div className="close" style={fade(sky.morning, sky.noon)}>
-          <div className="wrap">
-            <h2>Tomorrow Needs Building</h2>
-            <p>
-              If you are working on something that should serve people better, I would like to hear about it. I speak
-              English and Kiswahili, get by in Telugu and am learning German.
-            </p>
-            <a className="button" href={LINKEDIN}>
-              Message Me on LinkedIn
-            </a>
-            <p className="small">
-              This site sets no cookies and collects nothing. <a href={`${GITHUB}/254odeke.github.io`}>Read its code</a>
-            </p>
-          </div>
+        <div className="wrap">
+          <h2>Karibu, Let&apos;s Build Together</h2>
+          <p>
+            Karibu means welcome. If you are working on something that should serve people better, in any field, I would
+            like to hear about it. I speak English and Kiswahili, get by in Telugu and am learning German.
+          </p>
+          <a className="button" href={LINKEDIN}>
+            Say Hello on LinkedIn
+          </a>
+          <a className="button glass" href={GITHUB}>
+            See My Code on GitHub
+          </a>
+          <p className="small">
+            This site sets no cookies and collects nothing. <a href={`${GITHUB}/254odeke.github.io`}>Read Its Code</a>
+          </p>
         </div>
       </footer>
     </>

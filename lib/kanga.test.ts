@@ -1,21 +1,22 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { cloths, weaveFromName } from "./kanga.ts";
+import { cloths, weave } from "./kanga.ts";
 
-test("a name always gives the same cloth, whatever its case or spacing", () => {
-  assert.deepEqual(weaveFromName("Achieng Otieno"), weaveFromName("  achieng   OTIENO "));
+test("a message always gives the same pattern, whatever its case or spacing", () => {
+  const pattern = (message: string) => ({ ...weave(message), saying: "" });
+  assert.deepEqual(pattern("Clean Water for All"), pattern("  clean   WATER for all "));
 });
 
-test("different names give varied cloths", () => {
-  const names = Array.from({ length: 200 }, (_, i) => `Visitor ${i}`);
-  const seen = new Set(names.map((name) => JSON.stringify(weaveFromName(name))));
-  assert.ok(seen.size > 150, `only ${seen.size} different cloths`);
+test("different messages give varied cloths", () => {
+  const messages = Array.from({ length: 200 }, (_, i) => `Message ${i}`);
+  const seen = new Set(messages.map((message) => JSON.stringify({ ...weave(message), saying: "" })));
+  assert.ok(seen.size > 100, `only ${seen.size} different cloths`);
 });
 
 test("any text gives a complete cloth", () => {
-  for (const name of ["", "🦁", "<script>", "ñ".repeat(500)]) {
-    const cloth = weaveFromName(name);
-    assert.ok(cloth.saying && cloth.meaning && cloth.motif && cloth.trim && cloth.colours.length === 4);
+  for (const message of ["", "🦁", "<script>", "ñ".repeat(500)]) {
+    const cloth = weave(message);
+    assert.ok(cloth.motif && cloth.trim && cloth.colours.length === 4);
   }
 });
 

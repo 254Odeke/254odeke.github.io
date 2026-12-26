@@ -1,13 +1,13 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { cloths, weaveFromName } from "../lib/kanga.ts";
+import { cloths, weave } from "../lib/kanga.ts";
 import Kanga from "./kanga";
 
 export default function Loom() {
-  const [name, setName] = useState("");
+  const [message, setMessage] = useState("");
   const svg = useRef<SVGSVGElement>(null);
-  const cloth = name.trim() ? weaveFromName(name) : cloths.art;
+  const cloth = message.trim() ? weave(message) : cloths.art;
 
   function save() {
     if (!svg.current) return;
@@ -22,17 +22,22 @@ export default function Loom() {
   return (
     <div className="loom">
       <Kanga ref={svg} cloth={cloth} id="loom" width={900} height={560} />
-      <div className="loom-controls">
+      <div className="loom-controls glass">
         <div>
-          <label htmlFor="name">Type Your Name to Print Your Own Cloth</label>
-          <input id="name" value={name} onChange={(e) => setName(e.target.value)} maxLength={60} autoComplete="off" spellCheck={false} />
+          <label htmlFor="message">What Should Change Where You Live?</label>
+          <input
+            id="message"
+            value={message}
+            onChange={(e) => setMessage(e.target.value)}
+            maxLength={36}
+            placeholder="Clean Water for Every School"
+            autoComplete="off"
+          />
         </div>
         <button type="button" className="button" onClick={save}>
-          Keep This Cloth
+          Save Your Kanga
         </button>
-        <p aria-live="polite">
-          <span lang="sw">{cloth.saying}</span>: {cloth.meaning.toLowerCase()}. Your name stays in your browser.
-        </p>
+        <p>Your words stay in your browser. Nobody else sees them unless you share your kanga.</p>
       </div>
     </div>
   );
