@@ -10,7 +10,7 @@ Five kangas hang under one sky, one each for community, justice, art, technology
 - **The kangas** in [`app/kanga.tsx`](app/kanga.tsx) are SVG drawn in code: a border, a centre and a saying. [`lib/kanga.ts`](lib/kanga.ts) prints a visitor's own message on one, and the same words always give the same pattern.
 - **The writing list** is in [`lib/writing.ts`](lib/writing.ts). Add new articles there.
 - **The glass** is plain CSS. It turns solid for people who ask their device for less transparency or more contrast.
-- **The controls** in [`app/controls.tsx`](app/controls.tsx) are the section arrows, the accessibility menu and the header, which hides on the way up the page.
+- **The controls** in [`app/controls.tsx`](app/controls.tsx) are the section arrows, the accessibility menu and the header, which hides on the way down the page.
 
 ## Security
 

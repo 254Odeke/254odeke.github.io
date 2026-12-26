@@ -44,8 +44,8 @@ export default function Controls() {
     function onScroll() {
       const moved = scrollY - last;
       if (Math.abs(moved) < 8 && scrollY > NEAR_TOP) return;
-      // The header leaves on the way up and returns on the way down. It always shows at the top of the page.
-      document.documentElement.toggleAttribute("data-header-hidden", moved < 0 && scrollY > NEAR_TOP);
+      // The header leaves on the way down and returns on the way up. It always shows at the top of the page.
+      document.documentElement.toggleAttribute("data-header-hidden", moved > 0 && scrollY > NEAR_TOP);
       last = scrollY;
     }
     addEventListener("scroll", onScroll, { passive: true });
