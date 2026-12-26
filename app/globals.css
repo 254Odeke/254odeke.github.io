@@ -788,6 +788,10 @@ footer .small {
     padding: 0 16px;
   }
 
+  [data-text] nav {
+    zoom: 1.08;
+  }
+
   .hero {
     min-height: 0;
   }
