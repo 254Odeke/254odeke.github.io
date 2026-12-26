@@ -46,7 +46,7 @@ export function skyColour(view: number, sun: number): RGB {
   return colour.map((channel) => channel + (1 - channel) * white) as RGB;
 }
 
-function toCss(colour: RGB): string {
+export function toCss(colour: RGB): string {
   const channels = colour.map((c) => Math.round(255 * (c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055)));
   return `rgb(${channels.join(" ")})`;
 }
