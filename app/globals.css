@@ -304,7 +304,7 @@ nav .button {
   font-size: 15px;
 }
 
-[data-text] :is(nav, .hero, main, footer, .lost, #accessibility) {
+[data-text] :where(nav, .hero, main, footer, .lost, #accessibility) {
   zoom: 1.2;
 }
 
@@ -788,8 +788,12 @@ footer .small {
     padding: 0 16px;
   }
 
+  nav {
+    padding-left: 16px;
+  }
+
   [data-text] nav {
-    zoom: 1.08;
+    zoom: 1;
   }
 
   .hero {
