@@ -9,9 +9,7 @@ export default function SkyWindow() {
   function move(degrees: number) {
     setSun(degrees);
     // The sky sits in the layout, behind every page, so it is changed directly.
-    const sky = document.querySelector<HTMLElement>(".sky");
-    sky?.style.setProperty("background", skyGradient(degrees));
-    sky?.style.setProperty("--warmth", String(Math.max(0, 1 - degrees / 25)));
+    document.querySelector<HTMLElement>(".sky")?.style.setProperty("background", skyGradient(degrees));
   }
 
   return (

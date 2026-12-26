@@ -80,62 +80,28 @@ h4 {
 /* One sky behind the whole site. Its colour comes from lib/sky.ts. */
 
 .sky,
-.sky::before,
-.sky::after {
+.sky::before {
   position: fixed;
   z-index: -1;
   inset: 0;
 }
 
-.sky::before,
-.sky::after {
+.sky::before {
   content: "";
-  bottom: -14vh;
-  background: url("/clouds.webp") center bottom / cover no-repeat;
-  filter: sepia(calc(var(--warmth, 0) * 0.55));
+  bottom: -20vh;
+  background: url("/waves.webp") center / cover no-repeat;
 }
 
-.sky::after {
-  background-image: url("/clouds-soft.webp");
-  opacity: 0;
-}
-
-/* The clouds go out of focus after the first screen, so they stay quiet behind the text. */
 @supports (animation-timeline: scroll()) {
   .sky::before {
-    animation:
-      rise linear,
-      sharp linear both;
+    animation: rise linear;
     animation-timeline: scroll(root);
-    animation-range:
-      0% 100%,
-      20vh 80vh;
-  }
-
-  .sky::after {
-    animation:
-      rise linear,
-      sharp linear reverse both;
-    animation-timeline: scroll(root);
-    animation-range:
-      0% 100%,
-      20vh 80vh;
-  }
-}
-
-@keyframes sharp {
-  from {
-    opacity: 1;
-  }
-
-  to {
-    opacity: 0;
   }
 }
 
 @keyframes rise {
   to {
-    transform: translateY(-14vh);
+    transform: translateY(-20vh);
   }
 }
 
@@ -171,6 +137,7 @@ h4 {
   color: #fff;
   font: inherit;
   text-decoration: none;
+  white-space: nowrap;
   cursor: pointer;
   transition:
     background-color 160ms var(--ease),
@@ -229,6 +196,11 @@ nav {
   margin: 12px auto 0;
   padding: 0 8px 0 24px;
   border-radius: 32px;
+  transition: transform 260ms var(--ease);
+}
+
+[data-header-hidden] nav:not(:focus-within) {
+  transform: translateY(-88px);
 }
 
 nav.glass {
@@ -236,6 +208,7 @@ nav.glass {
 }
 
 nav strong {
+  white-space: nowrap;
   font-size: 20px;
   font-weight: 600;
 }
@@ -258,17 +231,140 @@ nav .button {
   margin: 0;
 }
 
+/* Section arrows and accessibility */
+
+.controls {
+  position: fixed;
+  z-index: 2;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  padding: 4px;
+  border-radius: 28px;
+}
+
+.controls.glass,
+#accessibility.glass {
+  background: linear-gradient(160deg, rgb(255 255 255 / 0.86), rgb(255 255 255 / 0.74));
+}
+
+.controls button {
+  width: 48px;
+  height: 48px;
+  padding: 12px;
+  border: 0;
+  border-radius: 24px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.controls button:hover {
+  background: rgb(255 255 255 / 0.8);
+}
+
+.controls button:focus-visible {
+  outline-offset: -3px;
+  border-radius: 24px;
+}
+
+#accessibility {
+  position: fixed;
+  inset: auto 16px 88px auto;
+  width: 296px;
+  padding: 24px;
+  border-radius: 28px;
+  color: var(--ink);
+}
+
+#accessibility h2 {
+  margin-bottom: 8px;
+  font-size: 24px;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+#accessibility label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  margin: 0;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+#accessibility input {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--ink);
+}
+
+#accessibility p {
+  font-size: 15px;
+}
+
+[data-text] :is(nav, .hero, main, footer, .lost, #accessibility) {
+  zoom: 1.2;
+}
+
+[data-contrast] .sky {
+  background: #fff !important;
+}
+
+[data-contrast] .sky::before {
+  display: none;
+}
+
+[data-contrast] .glass:not(.button) {
+  border: 2px solid #000;
+  background: #fff !important;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+[data-contrast] .button.glass {
+  border: 2px solid #000;
+}
+
+html[data-contrast] {
+  --ink: #000;
+  --hair: #000;
+}
+
+html[data-still] {
+  scroll-behavior: auto;
+}
+
+[data-still] *,
+[data-still] *::before {
+  animation: none !important;
+  transition: none !important;
+}
+
 /* Hero */
 
 .hero {
   display: flex;
   flex-direction: column;
-  min-height: max(740px, min(100svh - 76px, 66vw));
+  min-height: max(700px, min(100svh - 76px, 58vw));
   overflow: hidden;
 }
 
 .pitch {
-  padding: 56px 32px 32px;
+  padding: 40px 32px 48px;
+}
+
+.portrait {
+  width: 88px;
+  height: 88px;
+  margin-bottom: 20px;
+  border: 3px solid rgb(255 255 255 / 0.7);
+  border-radius: 50%;
+  background: #cdeafb;
+  object-fit: cover;
+  object-position: top;
 }
 
 .pitch p {
@@ -279,13 +375,13 @@ nav .button {
 .line {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.75fr) repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 20px;
   align-items: start;
   width: 100%;
   max-width: 1500px;
   margin: auto auto 0;
-  padding: 8px 24px 0;
+  padding: 8px 24px 40px;
 }
 
 .line::before {
@@ -298,21 +394,8 @@ nav .button {
   background: var(--ink);
 }
 
-.line img {
-  position: relative;
-  grid-area: 1 / 4;
-  align-self: end;
-  width: 116%;
-  max-width: 440px;
-  margin: 24px -8% 0;
-  justify-self: center;
-  -webkit-mask-image: linear-gradient(#000 78%, transparent);
-  mask-image: linear-gradient(#000 78%, transparent);
-}
-
 .cloth {
   position: relative;
-  grid-row: 1;
   transform-origin: top;
   animation: hang 500ms var(--ease) backwards;
   transition: transform 180ms var(--ease);
@@ -331,12 +414,10 @@ nav .button {
 }
 
 .cloth.technology {
-  grid-column: 5;
   animation-delay: 180ms;
 }
 
 .cloth.science {
-  grid-column: 6;
   animation-delay: 240ms;
 }
 
@@ -391,6 +472,37 @@ section {
 section p {
   max-width: 58ch;
   margin-top: 20px;
+}
+
+#purpose h2 {
+  max-width: 16ch;
+  font-size: clamp(44px, 5.4vw, 76px);
+  line-height: 1;
+}
+
+.change {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 56px;
+}
+
+.change article {
+  padding: 16px 16px 28px;
+  border-radius: 32px;
+}
+
+.change svg {
+  border-radius: 16px;
+}
+
+.change h3,
+.change p {
+  margin: 16px 12px 0;
+}
+
+.change p {
+  margin-top: 8px;
 }
 
 .saying {
@@ -672,36 +784,28 @@ footer .small {
     padding: 40px 16px;
   }
 
+  nav .button {
+    padding: 0 16px;
+  }
+
   .hero {
     min-height: 0;
   }
 
   .line {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 8px;
-    padding: 8px 12px 0;
+    grid-template-columns: repeat(5, 210px);
+    gap: 16px;
+    padding: 8px 16px 40px;
+    overflow-x: auto;
   }
 
-  .cloth.technology {
-    grid-column: 4;
+  .line::before {
+    left: 0;
+    width: 1146px;
   }
 
-  .cloth.science {
-    grid-column: 5;
-  }
-
-  .line img {
-    grid-area: 2 / 1 / auto / -1;
-    width: 100%;
-    max-width: 340px;
-    margin: -16px 0 0;
-  }
-
-  .cloth::before,
-  .cloth::after {
-    width: 4px;
-    height: 14px;
-    top: -4px;
+  .change {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   section {
@@ -749,7 +853,9 @@ footer .small {
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
   .glass,
   nav.glass,
-  .loom-controls.glass {
+  .loom-controls.glass,
+  .controls.glass,
+  #accessibility.glass {
     border-color: var(--ink);
     background: #f4fbff;
     -webkit-backdrop-filter: none;
@@ -762,11 +868,8 @@ footer .small {
     scroll-behavior: auto;
   }
 
+  nav,
   .sky::before,
-  .sky::after {
-    animation-name: none, sharp;
-  }
-
   .cloth,
   .button {
     animation: none;

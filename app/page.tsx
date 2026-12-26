@@ -3,6 +3,7 @@ import { cloths } from "../lib/kanga.ts";
 import { writing } from "../lib/writing.ts";
 import Kanga from "./kanga";
 import Loom from "./loom";
+import { ArtScene, PhysicsScene, TechnologyScene } from "./scenes";
 import SkyWindow from "./sky-window";
 
 const LINKEDIN = "https://www.linkedin.com/in/daniel-o-529011166";
@@ -21,6 +22,12 @@ const budgets = [
   ["Kenya", "2025", "I reviewed the national Budget Policy Statement and set out the gaps in health, debt and county funding."],
   ["Nairobi County", "2025", "I compared the county's health plans year by year. NAYA's memorandum to the County Assembly showed that the HIV testing money came to about 200 shillings a person, too little to pay for a test."],
 ];
+
+const change = [
+  [PhysicsScene, "Physics", "Sunlight can pump clean water and keep the lights on in a clinic. My own physics went into protecting cancer patients and hospital staff around radiation."],
+  [TechnologyScene, "Technology", "A phone can bring a health worker, a lesson or a market closer to home. At a community organisation in Busia, I led the team that used its records to find orphans and vulnerable children who needed support."],
+  [ArtScene, "Art", "A mural, a song or a poem gets people talking, and that talk is where new policy starts. It keeps a cause alive long after the meeting ends."],
+] as const;
 
 const forms = [
   ["Poetry", "People repeat a good line long after they have forgotten the report."],
@@ -66,7 +73,7 @@ function Chapter({ id, title, flip, children }: { id: keyof typeof cloths; title
 export default function Home() {
   return (
     <>
-      <a className="skip" href="#community">
+      <a className="skip" href="#purpose">
         Skip to Content
       </a>
       <nav className="glass" aria-label="Main">
@@ -85,6 +92,7 @@ export default function Home() {
 
       <header className="hero">
         <div className="wrap pitch">
+          <img className="portrait" src="/daniel-odeke.png" width={400} height={423} alt="Daniel Odeke, smiling, in a navy suit and glasses" />
           <h1>I Speak Up for Young People, Then Build the Systems That Serve Them</h1>
           <p>Solutions Architect, Budget Advocate, Writer and Physicist in Nairobi</p>
           <a className="button" href="#contact">
@@ -97,14 +105,32 @@ export default function Home() {
         <div className="line">
           {loves.map(([id, title]) => (
             <a key={id} href={`#${id}`} className={`cloth ${id}`} aria-label={title}>
-              <Kanga cloth={cloths[id]} id={`${id}-small`} width={260} height={364} />
+              <Kanga cloth={cloths[id]} id={`${id}-small`} width={364} height={280} />
             </a>
           ))}
-          <img src="/daniel-odeke.png" width={400} height={423} alt="Daniel Odeke in a navy suit, blue tie and glasses, smiling" />
         </div>
       </header>
 
       <main>
+        <section id="purpose">
+          <div className="wrap">
+            <h2>Technology Should Leave People Better Off</h2>
+            <p>
+              That is how I judge my own work: by whether a community is healthier, safer or better heard because of it,
+              and whether it lasts after I leave. I bring three things to that.
+            </p>
+            <div className="change">
+              {change.map(([Picture, title, text]) => (
+                <article key={title} className="glass">
+                  <Picture />
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <section id="community">
           <Chapter id="community" title="Community">
             <p>
@@ -226,8 +252,8 @@ export default function Home() {
         <section id="technology">
           <Chapter id="technology" title="Technology" flip>
             <p>
-              I design systems for organisations that can&apos;t afford to waste money, and I stay until their staff can
-              run them. I work mostly with Dynamics 365, Microsoft 365 and Azure, and write C#, TypeScript, Python and SQL.
+              I build technology for organisations that serve people, so more of their time and money reaches the
+              community. I stay until their own staff can run it. I work mostly with Dynamics 365, Microsoft 365 and Azure, and write C#, TypeScript, Python and SQL.
             </p>
             <p>
               <a href="https://254odeke.github.io/header-check/">Header Check</a> is a small tool I made to show which
